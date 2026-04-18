@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FIA - Cognitive Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#bcc2ff",
+                    "surface-dim": "#d8dadb",
+                    "on-secondary-container": "#54597f",
+                    "surface-container-low": "#f2f4f5",
+                    "on-primary-container": "#9aa5ff",
+                    "primary-fixed": "#dfe0ff",
+                    "on-primary-fixed-variant": "#303c9a",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#ced1fe",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-background": "#191c1d",
+                    "on-surface": "#191c1d",
+                    "tertiary-fixed": "#ffdbcc",
+                    "tertiary-container": "#702a00",
+                    "inverse-on-surface": "#eff1f2",
+                    "surface-container": "#eceeef",
+                    "secondary-fixed-dim": "#c0c4ef",
+                    "on-tertiary-fixed": "#351000",
+                    "secondary-fixed": "#dfe0ff",
+                    "on-primary-fixed": "#000c62",
+                    "surface-bright": "#f8fafb",
+                    "tertiary": "#4c1a00",
+                    "inverse-surface": "#2e3132",
+                    "primary": "#0b1a7d",
+                    "surface-container-high": "#e6e8e9",
+                    "secondary": "#575c82",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#f79261",
+                    "background": "#f8fafb",
+                    "outline-variant": "#c6c5d4",
+                    "inverse-primary": "#bcc2ff",
+                    "surface-tint": "#4955b3",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "on-tertiary-fixed-variant": "#793105",
+                    "outline": "#767683",
+                    "on-secondary-fixed-variant": "#404469",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#283593",
+                    "surface": "#f8fafb",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#14183a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Newsreader", "serif"
+                    ],
+                    "body": [
+                            "Plus Jakarta Sans", "sans-serif"
+                    ],
+                    "label": [
+                            "Plus Jakarta Sans", "sans-serif"
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Newsreader', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Subtle glowing orb effect */
+        .orb-glow {
+            background: radial-gradient(circle at center, rgba(11,26,125,0.15) 0%, rgba(11,26,125,0) 70%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex fixed left-6 top-1/2 -translate-y-1/2 rounded-[3rem] w-24 py-10 h-[819px] bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl flex-col items-center justify-between gap-8 shadow-[0_40px_64px_rgba(11,26,125,0.04)] z-50 tonal-shift via surface-container-low border border-outline-variant/15">
+<!-- Brand / Header -->
+<div class="flex flex-col items-center gap-2">
+<span class="font-serif text-xl italic text-[#0b1a7d]">FIA</span>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-6">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 w-16 h-16 hover:scale-105 transition-all duration-300 gentle pulse on hover" href="#" title="Atelier">
+<span class="material-symbols-outlined text-2xl" data-icon="auto_awesome">auto_awesome</span>
+</a>
+<!-- Active State Logic: 'Curriculum' fits 'Learning Dashboard' intent best -->
+<a class="flex flex-col items-center justify-center bg-indigo-50 dark:bg-indigo-900/30 text-[#0b1a7d] dark:text-indigo-200 rounded-full w-16 h-16 shadow-[0_0_20px_rgba(11,26,125,0.1)] hover:scale-105 transition-all duration-300" href="#" title="Curriculum">
+<span class="material-symbols-outlined text-2xl" data-icon="menu_book" data-weight="fill" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 w-16 h-16 hover:scale-105 transition-all duration-300 gentle pulse on hover" href="#" title="Archives">
+<span class="material-symbols-outlined text-2xl" data-icon="history_edu">history_edu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 w-16 h-16 hover:scale-105 transition-all duration-300 gentle pulse on hover" href="#" title="Settings">
+<span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
+</a>
+</div>
+<!-- CTA / Bottom Action -->
+<button class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm" title="Start Session">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-36 px-6 md:px-12 py-12 max-w-7xl mx-auto w-full relative">
+<!-- Decorative Background Elements -->
+<div class="absolute top-0 right-0 w-[600px] h-[600px] orb-glow -z-10 rounded-full opacity-60 pointer-events-none"></div>
+<!-- Header Section -->
+<header class="mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
+<div class="max-w-2xl pl-4 border-l-4 border-transparent">
+<p class="font-body text-sm font-medium tracking-[0.05em] text-secondary mb-3 uppercase">Learning Dashboard</p>
+<h1 class="font-headline text-5xl md:text-6xl text-primary font-medium leading-tight tracking-tight">Cognitive Analytics</h1>
+<p class="font-body text-lg text-on-surface-variant mt-4 leading-relaxed max-w-xl">A curated view of your intellectual journey and atmospheric engagement over the current cycle.</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low px-5 py-3 rounded-full border border-outline-variant/15">
+<span class="material-symbols-outlined text-primary text-xl">calendar_today</span>
+<span class="font-body text-sm font-medium text-on-surface">Last 30 Days</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg ml-2 cursor-pointer hover:text-primary transition-colors">expand_more</span>
+</div>
+</header>
+<!-- Key Metrics: Bento Style -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group shadow-[0_20px_40px_rgba(11,26,125,0.02)] border border-outline-variant/15 transition-transform duration-500 hover:-translate-y-1">
+<div class="absolute -right-6 -top-6 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors duration-500"></div>
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-body text-base font-semibold text-on-surface-variant">Total Sessions</h3>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">psychology</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-6xl text-primary font-medium tracking-tight">42</span>
+<span class="font-body text-sm text-secondary font-medium tracking-wide">+12%</span>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group shadow-[0_20px_40px_rgba(11,26,125,0.02)] border border-outline-variant/15 transition-transform duration-500 hover:-translate-y-1">
+<div class="absolute -right-6 -top-6 w-32 h-32 bg-secondary/5 rounded-full blur-2xl group-hover:bg-secondary/10 transition-colors duration-500"></div>
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-body text-base font-semibold text-on-surface-variant">Conversational Turns</h3>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-xl">forum</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-6xl text-primary font-medium tracking-tight">1,840</span>
+<span class="font-body text-sm text-secondary font-medium tracking-wide">+5%</span>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group shadow-[0_20px_40px_rgba(11,26,125,0.02)] border border-outline-variant/15 transition-transform duration-500 hover:-translate-y-1">
+<div class="absolute -right-6 -top-6 w-32 h-32 bg-tertiary/5 rounded-full blur-2xl group-hover:bg-tertiary/10 transition-colors duration-500"></div>
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-body text-base font-semibold text-on-surface-variant">Time Engaged</h3>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-xl">hourglass_bottom</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-6xl text-primary font-medium tracking-tight">28<span class="text-3xl ml-1 text-on-surface-variant">h</span></span>
+<span class="font-body text-sm text-secondary font-medium tracking-wide">steady</span>
+</div>
+</div>
+</section>
+<!-- Main Data Vis & Lists Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Large Chart Area (Topic Confidence) -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-lg p-10 flex flex-col relative border border-outline-variant/15">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="font-headline text-2xl text-on-surface mb-2">Topic Confidence</h2>
+<p class="font-body text-sm text-on-surface-variant">Synthesized mastery across active curriculum nodes.</p>
+</div>
+<button class="text-primary hover:text-primary-container transition-colors flex items-center gap-1 font-body text-sm font-semibold">
+                        View Detail <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+<!-- Abstract Chart Representation (Soft lines & colors) -->
+<div class="flex-1 min-h-[300px] relative w-full flex items-end justify-between pb-8 pt-12">
+<!-- Background Grid Lines (Tonal) -->
+<div class="absolute inset-0 flex flex-col justify-between z-0 border-t border-b border-surface-container-highest/50 py-8">
+<div class="w-full border-t border-surface-container-highest border-dashed opacity-40"></div>
+<div class="w-full border-t border-surface-container-highest border-dashed opacity-40"></div>
+<div class="w-full border-t border-surface-container-highest border-dashed opacity-40"></div>
+</div>
+<!-- Bars/Plot Points -->
+<div class="relative z-10 w-1/5 flex flex-col items-center gap-4 group">
+<div class="w-12 rounded-full bg-gradient-to-t from-primary-fixed to-primary opacity-80 h-48 transition-all duration-300 group-hover:opacity-100 group-hover:shadow-[0_0_20px_rgba(11,26,125,0.2)]"></div>
+<span class="font-body text-xs text-secondary font-medium tracking-wider">PHILOSOPHY</span>
+</div>
+<div class="relative z-10 w-1/5 flex flex-col items-center gap-4 group">
+<div class="w-12 rounded-full bg-gradient-to-t from-secondary-fixed to-secondary opacity-70 h-32 transition-all duration-300 group-hover:opacity-100"></div>
+<span class="font-body text-xs text-secondary font-medium tracking-wider">LINGUISTICS</span>
+</div>
+<div class="relative z-10 w-1/5 flex flex-col items-center gap-4 group">
+<div class="w-12 rounded-full bg-gradient-to-t from-tertiary-fixed to-tertiary-container opacity-80 h-56 transition-all duration-300 group-hover:opacity-100"></div>
+<span class="font-body text-xs text-secondary font-medium tracking-wider">SYSTEMS</span>
+</div>
+<div class="relative z-10 w-1/5 flex flex-col items-center gap-4 group">
+<div class="w-12 rounded-full bg-gradient-to-t from-primary-fixed to-primary-container opacity-60 h-24 transition-all duration-300 group-hover:opacity-100"></div>
+<span class="font-body text-xs text-secondary font-medium tracking-wider">AESTHETICS</span>
+</div>
+</div>
+</div>
+<!-- Side Lists Container -->
+<div class="flex flex-col gap-8">
+<!-- Mastered Topics -->
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/15 shadow-[0_20px_40px_rgba(11,26,125,0.02)]">
+<h3 class="font-headline text-xl text-on-surface mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+                        Mastered Topics
+                    </h3>
+<ul class="space-y-5">
+<li class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-body text-sm font-semibold text-on-surface">Ontological Design</span>
+<span class="font-body text-xs text-primary font-bold">98%</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[98%] rounded-full"></div>
+</div>
+</li>
+<li class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-body text-sm font-semibold text-on-surface">Semantic Networks</span>
+<span class="font-body text-xs text-primary font-bold">92%</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary/80 w-[92%] rounded-full"></div>
+</div>
+</li>
+<li class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-body text-sm font-semibold text-on-surface">Information Theory</span>
+<span class="font-body text-xs text-primary font-bold">88%</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary/60 w-[88%] rounded-full"></div>
+</div>
+</li>
+</ul>
+</div>
+<!-- Areas for Focus -->
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/15 relative overflow-hidden">
+<!-- Subtle glassmorphic overlay for focus area -->
+<div class="absolute inset-0 bg-primary-fixed-dim/10 backdrop-blur-sm z-0 pointer-events-none"></div>
+<div class="relative z-10">
+<h3 class="font-headline text-xl text-on-surface mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">explore</span>
+                            Areas for Focus
+                        </h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-4 p-3 rounded-lg hover:bg-surface-container-highest/50 transition-colors cursor-pointer">
+<div class="w-2 h-2 rounded-full bg-tertiary-container mt-2"></div>
+<div>
+<h4 class="font-body text-sm font-semibold text-on-surface">Cybernetics History</h4>
+<p class="font-body text-xs text-on-surface-variant mt-1 leading-relaxed">Engagement dipped in module 3. Suggest revisiting foundational texts.</p>
+</div>
+</li>
+<li class="flex items-start gap-4 p-3 rounded-lg hover:bg-surface-container-highest/50 transition-colors cursor-pointer">
+<div class="w-2 h-2 rounded-full bg-secondary-container mt-2"></div>
+<div>
+<h4 class="font-body text-sm font-semibold text-on-surface">Generative Syntax</h4>
+<p class="font-body text-xs text-on-surface-variant mt-1 leading-relaxed">Lower confidence scores detected in recent interactive queries.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FIA — Atmospheric Intelligence</title>
+<meta name="description" content="FIA is a voice-first AI tutor that teaches, not just answers. An atmospheric, editorial interface for intellectual growth."/>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-tertiary": "#f8f7ff",
+                "error": "#ff6f91",
+                "primary-fixed-dim": "#62f4ff",
+                "surface-dim": "#090d18",
+                "on-secondary-container": "#d9d2ff",
+                "surface-container-low": "#0f152a",
+                "on-primary-container": "#eaffff",
+                "primary-fixed": "#9cf8ff",
+                "on-primary-fixed-variant": "#072939",
+                "on-error-container": "#ffd7e1",
+                "secondary-container": "#2a2252",
+                "surface-container-highest": "#1f2a49",
+                "on-background": "#eef3ff",
+                "on-surface": "#eef3ff",
+                "tertiary-fixed": "#ffd4f4",
+                "tertiary-container": "#5a1f6f",
+                "inverse-on-surface": "#0b1020",
+                "surface-container": "#161e38",
+                "secondary-fixed-dim": "#b39bff",
+                "on-tertiary-fixed": "#2b0837",
+                "secondary-fixed": "#cfbeff",
+                "on-primary-fixed": "#02141d",
+                "surface-bright": "#11182c",
+                "tertiary": "#ff8be0",
+                "inverse-surface": "#dce6ff",
+                "primary": "#7ef3ff",
+                "surface-container-high": "#1b2542",
+                "secondary": "#9c88ff",
+                "on-primary": "#04141d",
+                "on-surface-variant": "#9aa7cf",
+                "on-secondary": "#0f0a26",
+                "on-tertiary-container": "#ffdff6",
+                "background": "#060a14",
+                "outline-variant": "#2f3b61",
+                "inverse-primary": "#07586f",
+                "surface-tint": "#7ef3ff",
+                "error-container": "#5a1630",
+                "tertiary-fixed-dim": "#ff9ee8",
+                "on-tertiary-fixed-variant": "#4a165d",
+                "outline": "#4e6194",
+                "on-secondary-fixed-variant": "#241a4a",
+                "surface-variant": "#1d2643",
+                "surface-container-lowest": "#0b1020",
+                "primary-container": "#2041a8",
+                "surface": "#070b16",
+                "on-error": "#21040e",
+                "on-secondary-fixed": "#1a123a",
+                "success": "#16a34a",
+            },
+            borderRadius: {
+                DEFAULT: "1rem",
+                lg: "2rem",
+                xl: "3rem",
+                full: "9999px"
+            },
+            fontFamily: {
+                headline: ["Newsreader", "serif"],
+                body: ["Plus Jakarta Sans", "sans-serif"],
+                label: ["Plus Jakarta Sans", "sans-serif"]
+            }
+        }
+    }
+};
+</script>
+
+<style>
+    /* Material Symbols config */
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Atmospheric backgrounds */
+    .ethereal-bg {
+        background:
+            radial-gradient(circle at 20% 30%, rgba(126, 243, 255, 0.2) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(156, 136, 255, 0.2) 0%, transparent 52%),
+            linear-gradient(180deg, #060a14 0%, #090f1e 100%);
+    }
+    .orb-gradient {
+        background: radial-gradient(circle at 30% 30%, #7ef3ff, #8a5dff 48%, #ff78d1 100%);
+    }
+    .glass-panel {
+        background: rgba(13, 19, 38, 0.72);
+        border: 1px solid rgba(126, 243, 255, 0.15);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+    .orb-glow {
+        background: radial-gradient(circle at center, rgba(126,243,255,0.2) 0%, rgba(126,243,255,0) 70%);
+    }
+
+    /* Scrollbar hide */
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* View transitions */
+    .view-section { display: none; animation: viewFadeIn 400ms ease-out; }
+    .view-section.active { display: flex; }
+    @keyframes viewFadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Overlay panels */
+    .overlay-panel {
+        transform: translateX(100%);
+        transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .overlay-panel.open { transform: translateX(0); }
+
+    /* Thinking animation */
+    @keyframes thinking {
+        0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+        40% { opacity: 1; transform: scale(1); }
+    }
+    .thinking-dot { animation: thinking 1.4s infinite both; }
+    .thinking-dot:nth-child(2) { animation-delay: 0.16s; }
+    .thinking-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Auto-grow textarea */
+    #message-input {
+        field-sizing: content;
+        min-height: 28px;
+        max-height: 200px;
+    }
+
+    /* Pulse for listening state */
+    @keyframes pulse-ring {
+        0% { box-shadow: 0 0 0 0 rgba(126,243,255,0.45); }
+        70% { box-shadow: 0 0 0 10px rgba(126,243,255,0); }
+        100% { box-shadow: 0 0 0 0 rgba(126,243,255,0); }
+    }
+    .pulse-ring { animation: pulse-ring 1.5s infinite; }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.8s linear infinite; border: 2px solid transparent; border-top-color: currentColor; border-radius: 50%; width: 1rem; height: 1rem; }
+
+    /* Flashcard flip */
+    .flashcard { perspective: 1000px; cursor: pointer; }
+    .flashcard-inner {
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-style: preserve-3d;
+        position: relative;
+    }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+        transform: rotateY(180deg);
+        position: absolute; inset: 0;
+    }
+
+    /* Quiz answer feedback */
+    .quiz-correct { background: rgba(22, 163, 74, 0.1) !important; border-color: #16a34a !important; }
+    .quiz-wrong { background: rgba(186, 26, 26, 0.1) !important; border-color: #ba1a1a !important; }
+
+    /* Mobile bottom nav */
+    @media (min-width: 768px) { .mobile-nav { display: none !important; } }
+
+    /* Glimmer motion language */
+    @keyframes glimmerFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes glimmerRise {
+        from { opacity: 0; transform: translateY(24px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes glimmerFloat {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-14px); }
+        100% { transform: translateY(0px); }
+    }
+    @keyframes glimmerPulse {
+        0% { opacity: 0.26; transform: scale(0.97); }
+        50% { opacity: 0.46; transform: scale(1.03); }
+        100% { opacity: 0.26; transform: scale(0.97); }
+    }
+    @keyframes glimmerSheen {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
+    }
+
+    .glimmer-fade-in {
+        animation: glimmerFadeIn 700ms ease-out both;
+    }
+    .glimmer-rise {
+        animation: glimmerRise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .glimmer-reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 560ms ease, transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glimmer-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .glimmer-orb {
+        animation: glimmerFloat 7s ease-in-out infinite;
+    }
+    .glimmer-orb-glow {
+        animation: glimmerPulse 6.5s ease-in-out infinite;
+    }
+    .glimmer-composer {
+        background-image: linear-gradient(120deg, rgba(73,85,179,0.08), rgba(255,255,255,0), rgba(73,85,179,0.06));
+        background-size: 200% 100%;
+        animation: glimmerSheen 6s linear infinite alternate;
+    }
+    .glimmer-chat-enter {
+        animation: glimmerRise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+</style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen selection:bg-primary/30 selection:text-on-surface">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW 1: WELCOME BACK
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="view-welcome" class="view-section active min-h-screen flex-col relative overflow-hidden ethereal-bg">
+    <!-- Ambient bg -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-primary/0 to-transparent blur-[120px]"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-container/5 via-primary-container/0 to-transparent blur-[100px]"></div>
+    </div>
+
+    <!-- TopAppBar -->
+    <header class="w-full px-6 md:px-12 py-6 md:py-8 bg-transparent relative z-50">
+        <div class="flex justify-between items-center w-full max-w-[1440px] mx-auto">
+            <div class="font-headline italic text-2xl tracking-tight text-primary font-bold">FIA</div>
+            <div class="flex gap-4 md:gap-6 items-center text-slate-400">
+                <span id="welcome-sensor-icon" class="material-symbols-outlined hover:text-primary transition-colors duration-500 cursor-pointer" title="Connection status">sensors</span>
+                <span class="material-symbols-outlined hover:text-primary transition-colors duration-500 cursor-pointer" title="System">memory</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pt-8 md:pt-12 pb-32 relative z-10 flex flex-col md:flex-row gap-12 lg:gap-32 min-h-[720px] items-center flex-1">
+        <!-- Left: Typography & Welcome -->
+        <section class="flex-1 space-y-8 md:space-y-12 max-w-2xl">
+            <div class="space-y-4">
+                <p class="font-label text-sm tracking-widest text-primary uppercase">Atmospheric Intelligence</p>
+                <h1 class="font-headline text-5xl md:text-7xl lg:text-[5.5rem] leading-tight text-primary font-light tracking-tight">
+                    Welcome back,<br/>
+                    <span id="welcome-name-display" class="italic font-normal">learner.</span>
+                </h1>
+            </div>
+
+            <!-- Last Session Summary Card -->
+            <div class="glass-panel p-6 md:p-8 rounded-xl shadow-[0_40px_64px_rgba(11,26,125,0.04)] relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed-dim rounded-full blur-[60px] opacity-30 -mr-10 -mt-10"></div>
+                <h3 class="font-headline text-2xl text-primary mb-6">Session Overview</h3>
+                <div class="flex flex-col sm:flex-row gap-6 md:gap-8">
+                    <div class="space-y-2">
+                        <p class="font-label text-xs uppercase tracking-wider text-on-surface-variant">Current Level</p>
+                        <p id="welcome-level" class="font-body text-lg text-on-surface">—</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-label text-xs uppercase tracking-wider text-on-surface-variant">Focus Areas</p>
+                        <p id="welcome-weak" class="font-body text-lg text-on-surface">—</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-label text-xs uppercase tracking-wider text-on-surface-variant">Connection</p>
+                        <p id="welcome-connection" class="font-body text-lg text-on-surface">Checking…</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Name input -->
+            <div class="space-y-3">
+                <label for="name-input" class="font-label text-sm uppercase tracking-wider text-on-surface-variant pl-2">Learner Identity</label>
+                <input id="name-input" type="text" placeholder="Enter your name" maxlength="60"
+                       class="w-full md:w-96 bg-surface-container-highest border-none rounded-[1.5rem] py-4 px-6 text-on-surface font-body placeholder:text-on-surface-variant/70 focus:ring-0 outline-none transition-shadow duration-300 hover:shadow-md focus:shadow-[0_0_0_4px_rgba(73,85,179,0.2)]"/>
+            </div>
+
+            <div class="space-y-3">
+                <label for="topic-input" class="font-label text-sm uppercase tracking-wider text-on-surface-variant pl-2">Topic Workspace</label>
+                <input id="topic-input" type="text" placeholder="e.g. Calculus basics, Biology Chapter 2" maxlength="120"
+                       class="w-full md:w-96 bg-surface-container-highest border-none rounded-[1.5rem] py-4 px-6 text-on-surface font-body placeholder:text-on-surface-variant/70 focus:ring-0 outline-none transition-shadow duration-300 hover:shadow-md focus:shadow-[0_0_0_4px_rgba(73,85,179,0.2)]"/>
+            </div>
+
+            <!-- Interaction Mode Toggle -->
+            <div class="space-y-6">
+                <p class="font-label text-sm uppercase tracking-wider text-on-surface-variant pl-2">Select Interaction Mode</p>
+                <div class="flex p-2 bg-surface-container-low rounded-full w-fit">
+                    <button id="mode-text-btn" class="px-6 md:px-8 py-3 rounded-full bg-white shadow-[0_4px_12px_rgba(11,26,125,0.05)] text-primary font-medium text-sm flex items-center gap-2 md:gap-3 transition-all">
+                        <span class="material-symbols-outlined text-[20px]">chat</span>
+                        Text
+                    </button>
+                    <button id="mode-voice-btn" class="px-6 md:px-8 py-3 rounded-full text-on-surface-variant hover:text-primary font-medium text-sm flex items-center gap-2 md:gap-3 transition-all">
+                        <span class="material-symbols-outlined text-[20px]">mic</span>
+                        Voice
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main CTA -->
+            <div class="pt-4">
+                <button id="start-btn" class="group relative px-10 md:px-12 py-5 bg-primary text-white rounded-full font-body text-lg overflow-hidden shadow-[0_20px_40px_rgba(11,26,125,0.15)] transition-transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <span id="start-btn-content" class="relative z-10 flex items-center gap-4">
+                        Commence Learning
+                        <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+                    </span>
+                    <span id="start-btn-loading" class="relative z-10 items-center gap-3 hidden">
+                        <span class="spinner border-white/30 border-t-white"></span>
+                        Initializing FIA…
+                    </span>
+                </button>
+                <p id="welcome-status" class="mt-4 text-sm text-on-surface-variant min-h-[1.5rem]"></p>
+            </div>
+        </section>
+
+        <!-- Right: Atmospheric Orb -->
+        <section class="flex-1 relative hidden md:flex justify-center items-center h-full">
+            <div class="relative w-96 h-96">
+                <div class="absolute inset-0 bg-primary-fixed rounded-full blur-[80px] opacity-40 animate-pulse" style="animation-duration: 8s;"></div>
+                <div class="absolute inset-8 orb-gradient rounded-full blur-[20px] opacity-80 mix-blend-multiply"></div>
+                <div class="absolute inset-20 bg-white rounded-full shadow-[0_0_60px_rgba(255,255,255,0.8)] backdrop-blur-md flex items-center justify-center">
+                    <span class="material-symbols-outlined text-6xl text-primary font-light">all_inclusive</span>
+                </div>
+            </div>
+        </section>
+    </main>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW 2: IN SESSION (Chat)
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="view-session" class="view-section flex-col h-screen overflow-hidden">
+    <!-- Ambient Background Glow -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-primary/0 to-transparent blur-[120px]"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-container/5 via-primary-container/0 to-transparent blur-[100px]"></div>
+    </div>
+
+    <!-- TopAppBar -->
+    <header class="w-full px-12 py-8 bg-transparent text-[#0b1a7d] font-serif text-lg leading-relaxed z-20 relative">
+        <div class="flex justify-between items-center w-full max-w-[1440px] mx-auto">
+            <div class="flex items-center gap-3 md:gap-4">
+                <span class="font-headline italic text-2xl tracking-tight text-primary">FIA</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <span id="session-learner-name" class="hidden"></span>
+                <span id="session-thread-title" class="hidden"></span>
+                <button id="session-sensor-btn" class="text-slate-400 hover:text-[#0b1a7d] transition-colors duration-500 flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low" title="Connection status">
+                    <span class="material-symbols-outlined text-[1.25rem]">sensors</span>
+                </button>
+                <button class="text-slate-400 hover:text-[#0b1a7d] transition-colors duration-500 flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low" title="System memory">
+                    <span class="material-symbols-outlined text-[1.25rem]">memory</span>
+                </button>
+                <button class="text-slate-400 hover:text-[#0b1a7d] transition-colors duration-500 flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low" title="Battery status">
+                    <span class="material-symbols-outlined text-[1.25rem]">battery_std</span>
+                </button>
+                <button id="quick-study-btn" class="hidden" title="Open Study Lab"></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden relative z-10 w-full max-w-[1440px] mx-auto">
+        <!-- SideNavBar (desktop) -->
+        <nav class="hidden md:flex flex-col items-center justify-between fixed left-8 top-[54%] -translate-y-1/2 rounded-[2.4rem] w-20 py-6 h-[calc(100vh-220px)] min-h-[420px] max-h-[680px] bg-surface/80 border border-outline-variant/35 backdrop-blur-xl text-primary font-body text-sm tracking-wide font-medium shadow-[0_18px_40px_rgba(6,10,20,0.45)] z-30">
+            <div class="flex flex-col items-center gap-5 w-full mt-1">
+                <!-- Atelier (Chat) -->
+                <a id="nav-session" class="nav-link flex items-center justify-center bg-primary/20 text-primary rounded-full w-12 h-12 border border-primary/30 shadow-[0_0_18px_rgba(126,243,255,0.22)] group cursor-pointer" title="Chat">
+                    <span class="material-symbols-outlined text-[1.25rem] icon-filled">auto_awesome</span>
+                </a>
+                <!-- Study Lab -->
+                <a id="nav-study" class="nav-link flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary hover:bg-primary/10 rounded-full transition-all duration-300 group cursor-pointer" title="Study Lab">
+                    <span class="material-symbols-outlined text-[1.25rem]">menu_book</span>
+                </a>
+                <!-- Analytics -->
+                <a id="nav-analytics" class="nav-link flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary hover:bg-primary/10 rounded-full transition-all duration-300 group cursor-pointer" title="Analytics">
+                    <span class="material-symbols-outlined text-[1.25rem]">query_stats</span>
+                </a>
+                <!-- Archives -->
+                <a id="nav-archives" class="nav-link flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary hover:bg-primary/10 rounded-full transition-all duration-300 group cursor-pointer" title="Archives">
+                    <span class="material-symbols-outlined text-[1.25rem]">history_edu</span>
+                </a>
+                <!-- Settings -->
+                <a id="nav-settings" class="nav-link flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary hover:bg-primary/10 rounded-full transition-all duration-300 group cursor-pointer" title="Settings">
+                    <span class="material-symbols-outlined text-[1.25rem]">settings</span>
+                </a>
+            </div>
+            <div class="mb-4">
+                <button id="end-session-btn" class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-error/20 hover:text-error transition-colors border border-outline-variant/30" title="End Session">
+                    <span class="material-symbols-outlined text-[1.1rem]">logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Chat Canvas -->
+        <main id="chat-canvas" class="flex-1 flex flex-col h-full md:ml-36 px-6 md:px-12 pb-6 pt-4 overflow-hidden">
+            <!-- Chat Scroll Area -->
+            <div id="chat-log" class="flex-1 overflow-y-auto pr-4 scrollbar-hide flex flex-col gap-8 pb-32">
+                <!-- Session initialized badge -->
+                <div class="flex justify-center mt-8 mb-4">
+                    <div class="bg-surface-container-low/50 backdrop-blur-sm px-6 py-2 rounded-full flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[1rem] text-primary">schedule</span>
+                        <span id="session-init-time" class="font-body text-xs tracking-widest text-on-surface-variant uppercase">Session Initialized</span>
+                    </div>
+                </div>
+                <!-- Messages rendered here by JS -->
+            </div>
+
+            <!-- Input Area & Status -->
+            <div class="absolute bottom-6 left-6 md:left-[12rem] right-6 md:right-12 z-20">
+                <div class="max-w-4xl mx-auto flex flex-col gap-4">
+                    <!-- Interaction Orb & Input -->
+                    <div class="relative bg-surface-container-highest/80 backdrop-blur-md rounded-[2rem] p-2 flex items-end gap-4 shadow-[0_20px_40px_rgba(11,26,125,0.06)] border border-outline-variant/20 transition-all focus-within:shadow-[0_20px_40px_rgba(11,26,125,0.1)] focus-within:border-primary/30">
+                        <!-- Voice button -->
+                        <button id="voice-btn" class="w-12 h-12 rounded-full mb-1 ml-1 flex-shrink-0 relative group overflow-hidden bg-surface-container-low text-primary border border-outline-variant/40 hover:bg-primary/20 transition-colors" title="Voice turn">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[1.2rem]">mic</span>
+                            </div>
+                        </button>
+                        <div class="flex-1 px-6 py-4">
+                            <button id="voice-output-btn" class="inline-flex items-center gap-1.5 text-[11px] tracking-wide uppercase px-3 py-1 rounded-full bg-surface-container-low text-on-surface mb-2" title="Speak assistant responses" aria-pressed="false"></button>
+                            <textarea id="message-input" class="w-full bg-transparent border-none focus:ring-0 resize-none font-body text-base text-on-surface placeholder:text-outline/70 p-0 overflow-hidden leading-relaxed" placeholder="Shape your thoughts..." rows="1"></textarea>
+                        </div>
+                        <!-- Send Orb -->
+                        <button id="send-btn" class="w-12 h-12 rounded-full mb-1 mr-1 flex-shrink-0 relative group overflow-hidden bg-primary shadow-[0_0_20px_rgba(11,26,125,0.3)] disabled:opacity-40 disabled:cursor-not-allowed" title="Send">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-secondary-fixed-dim/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-on-primary text-[1.2rem] transform group-hover:scale-110 transition-transform">arrow_upward</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Status Bar -->
+                    <div class="flex items-center justify-between px-8">
+                        <div class="flex items-center gap-4 md:gap-6">
+                            <div class="flex items-center gap-2">
+                                <div id="status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+                                <span id="status-online" class="font-body text-[0.65rem] tracking-widest text-on-surface-variant uppercase">Online</span>
+                            </div>
+                            <span id="status-model" class="font-body text-[0.65rem] tracking-widest text-on-surface-variant uppercase">—</span>
+                            <span id="status-turn" class="font-body text-[0.65rem] tracking-widest text-on-surface-variant uppercase">Turn 0</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span id="status-vram" class="font-body text-[0.65rem] tracking-widest text-on-surface-variant uppercase"></span>
+                            <span id="status-elapsed" class="font-body text-[0.65rem] tracking-widest text-on-surface-variant uppercase">0:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav hidden fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-lg border-t border-outline-variant/30 items-center justify-around px-2 py-2 md:hidden">
+        <button id="mob-nav-chat" class="mob-nav-link flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-primary bg-primary/10">
+            <span class="material-symbols-outlined text-[1.3rem] icon-filled">auto_awesome</span>
+            <span class="text-[0.6rem] font-semibold">Chat</span>
+        </button>
+        <button id="mob-nav-study" class="mob-nav-link flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-slate-400">
+            <span class="material-symbols-outlined text-[1.3rem]">science</span>
+            <span class="text-[0.6rem] font-medium">Study Lab</span>
+        </button>
+        <button id="mob-nav-analytics" class="mob-nav-link flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-slate-400">
+            <span class="material-symbols-outlined text-[1.3rem]">menu_book</span>
+            <span class="text-[0.6rem] font-medium">Analytics</span>
+        </button>
+        <button id="mob-nav-more" class="mob-nav-link flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-slate-400">
+            <span class="material-symbols-outlined text-[1.3rem]">more_horiz</span>
+            <span class="text-[0.6rem] font-medium">More</span>
+        </button>
+    </nav>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW 3: STUDY LAB (full page view)
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="view-study-lab" class="view-section flex-col h-screen overflow-hidden">
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-primary/0 to-transparent blur-[120px]"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full px-4 md:px-12 py-4 md:py-6 bg-transparent z-20 relative">
+        <div class="flex justify-between items-center w-full max-w-[1440px] mx-auto">
+            <div class="flex items-center gap-4">
+                <button id="study-back-btn" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <div>
+                    <span class="font-headline italic text-xl tracking-tight text-primary">FIA</span>
+                    <span class="text-xs font-body tracking-widest text-on-surface-variant uppercase ml-2 opacity-60">Study Lab</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="study-thread-title" class="font-body text-xs font-semibold uppercase tracking-widest text-primary hidden sm:inline"></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden relative z-10 w-full max-w-[1440px] mx-auto">
+        <!-- Reuse the side nav from session view (hidden on mobile) -->
+        <nav class="hidden md:flex flex-col items-center justify-between fixed left-8 top-[54%] -translate-y-1/2 rounded-[2.4rem] w-20 py-6 h-[calc(100vh-220px)] min-h-[420px] max-h-[680px] bg-surface/80 border border-outline-variant/35 backdrop-blur-xl text-primary font-body text-sm tracking-wide font-medium shadow-[0_18px_40px_rgba(6,10,20,0.45)] z-30">
+            <div class="flex flex-col items-center gap-5 w-full mt-1">
+                <a class="nav-link-study flex flex-col items-center justify-center text-slate-400 w-16 h-16 hover:scale-105 transition-all duration-300 group cursor-pointer" data-target="chat" title="Chat">
+                    <span class="material-symbols-outlined text-[1.25rem]">auto_awesome</span>
+                </a>
+                <a class="nav-link-study flex flex-col items-center justify-center bg-primary/20 text-primary rounded-full w-12 h-12 border border-primary/30 shadow-[0_0_18px_rgba(126,243,255,0.22)] group cursor-pointer" data-target="study" title="Study Lab">
+                    <span class="material-symbols-outlined text-[1.25rem] icon-filled">science</span>
+                </a>
+                <a class="nav-link-study flex flex-col items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary hover:bg-primary/10 rounded-full transition-all duration-300 group cursor-pointer" data-target="analytics" title="Analytics">
+                    <span class="material-symbols-outlined text-[1.25rem]">menu_book</span>
+                </a>
+                <a class="nav-link-study flex flex-col items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary hover:bg-primary/10 rounded-full transition-all duration-300 group cursor-pointer" data-target="archives" title="Archives">
+                    <span class="material-symbols-outlined text-[1.25rem]">history_edu</span>
+                </a>
+                <a class="nav-link-study flex flex-col items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary hover:bg-primary/10 rounded-full transition-all duration-300 group cursor-pointer" data-target="settings" title="Settings">
+                    <span class="material-symbols-outlined text-[1.25rem]">settings</span>
+                </a>
+            </div>
+            <div class="mb-4">
+                <button class="study-end-session-btn w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-error/20 hover:text-error transition-colors border border-outline-variant/30" title="End Session">
+                    <span class="material-symbols-outlined text-[1.1rem]">logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Study Lab Content -->
+        <main class="flex-1 overflow-y-auto md:ml-36 px-4 md:px-12 pb-24 md:pb-12 pt-4 scrollbar-hide">
+            <div class="max-w-5xl mx-auto space-y-8">
+                <!-- Title -->
+                <div>
+                    <h1 class="font-headline text-3xl md:text-5xl text-primary font-medium leading-tight tracking-tight">Study Lab</h1>
+                    <p class="font-body text-base text-on-surface-variant mt-2 leading-relaxed max-w-xl">Build quizzes, flashcards, and revision sheets from your current topic and session discussion.</p>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-[0_20px_40px_rgba(11,26,125,0.02)] relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+                    <div class="flex items-center gap-3 mb-6">
+                            <span class="material-symbols-outlined text-primary">science</span>
+                            <h2 class="font-headline text-xl text-on-surface">Study Workspace</h2>
+                    </div>
+                        <p class="font-body text-sm text-on-surface-variant mb-4">Use the active session topic and conversation history to generate learning artifacts. Nothing here depends on external files.</p>
+                </div>
+
+                <!-- Study Tools Section -->
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-[0_20px_40px_rgba(11,26,125,0.02)] relative overflow-hidden">
+                    <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-secondary/5 rounded-full blur-3xl"></div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="material-symbols-outlined text-primary">psychology</span>
+                        <h2 class="font-headline text-xl text-on-surface">Study Tools</h2>
+                    </div>
+                    <p class="font-body text-sm text-on-surface-variant mb-6">Generate quizzes, flashcards, and revision sheets from your current topic and session history.</p>
+
+                    <!-- Tool buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <button id="study-quiz-btn" class="group flex flex-col items-center gap-3 p-6 rounded-xl bg-primary text-white hover:shadow-[0_12px_24px_rgba(11,26,125,0.2)] transition-all duration-300 hover:-translate-y-1">
+                            <span class="material-symbols-outlined text-3xl">quiz</span>
+                            <span class="font-body text-sm font-semibold">Generate Quiz</span>
+                            <span class="font-body text-xs opacity-70">Multiple choice questions</span>
+                        </button>
+                        <button id="study-flashcards-btn" class="group flex flex-col items-center gap-3 p-6 rounded-xl bg-surface-container-high text-on-surface hover:shadow-[0_12px_24px_rgba(11,26,125,0.08)] transition-all duration-300 hover:-translate-y-1">
+                            <span class="material-symbols-outlined text-3xl text-primary">style</span>
+                            <span class="font-body text-sm font-semibold">Flashcards</span>
+                            <span class="font-body text-xs text-on-surface-variant">Interactive flip cards</span>
+                        </button>
+                        <button id="study-revision-btn" class="group flex flex-col items-center gap-3 p-6 rounded-xl bg-surface-container-high text-on-surface hover:shadow-[0_12px_24px_rgba(11,26,125,0.08)] transition-all duration-300 hover:-translate-y-1">
+                            <span class="material-symbols-outlined text-3xl text-primary">summarize</span>
+                            <span class="font-body text-sm font-semibold">Revision Sheet</span>
+                            <span class="font-body text-xs text-on-surface-variant">Key terms & summary</span>
+                        </button>
+                    </div>
+
+                    <p id="study-tools-status" class="text-sm text-on-surface-variant min-h-[1.5rem]"></p>
+                </div>
+
+                <!-- Study Tools Output (rendered content appears here) -->
+                <div id="study-tools-output" class="space-y-6">
+                    <!-- Quiz / Flashcards / Revision Sheet rendered here by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Nav for Study Lab -->
+    <nav class="mobile-nav fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-lg border-t border-outline-variant/30 flex items-center justify-around px-2 py-2 md:hidden">
+        <button class="mob-nav-link-study flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-slate-400" data-target="chat">
+            <span class="material-symbols-outlined text-[1.3rem]">auto_awesome</span>
+            <span class="text-[0.6rem] font-medium">Chat</span>
+        </button>
+        <button class="mob-nav-link-study flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-primary bg-primary/10" data-target="study">
+            <span class="material-symbols-outlined text-[1.3rem] icon-filled">science</span>
+            <span class="text-[0.6rem] font-semibold">Study Lab</span>
+        </button>
+        <button class="mob-nav-link-study flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-slate-400" data-target="analytics">
+            <span class="material-symbols-outlined text-[1.3rem]">menu_book</span>
+            <span class="text-[0.6rem] font-medium">Analytics</span>
+        </button>
+        <button class="mob-nav-link-study flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-slate-400" data-target="more">
+            <span class="material-symbols-outlined text-[1.3rem]">more_horiz</span>
+            <span class="text-[0.6rem] font-medium">More</span>
+        </button>
+    </nav>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ANALYTICS (right overlay panel)
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="panel-analytics" class="overlay-panel fixed top-0 right-0 w-full md:w-[680px] h-full bg-surface z-50 overflow-y-auto shadow-[-20px_0_60px_rgba(11,26,125,0.08)]">
+    <div class="px-6 md:px-12 py-12 max-w-[680px] mx-auto relative">
+        <!-- Decorative glow -->
+        <div class="absolute top-0 right-0 w-[400px] h-[400px] orb-glow -z-10 rounded-full opacity-60 pointer-events-none"></div>
+
+        <!-- Close button -->
+        <button id="close-analytics" class="absolute top-8 right-6 md:right-8 w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors z-20">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <!-- Header -->
+        <div class="mb-12">
+            <p class="font-body text-sm font-medium tracking-[0.05em] text-secondary mb-3 uppercase">Learning Dashboard</p>
+            <h1 class="font-headline text-4xl md:text-5xl text-primary font-medium leading-tight tracking-tight">Cognitive Analytics</h1>
+            <p class="font-body text-base text-on-surface-variant mt-4 leading-relaxed max-w-xl">A curated view of your intellectual journey and atmospheric engagement.</p>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="grid grid-cols-3 gap-3 md:gap-4 mb-12">
+            <div class="bg-surface-container-lowest rounded-xl p-4 md:p-6 relative overflow-hidden group shadow-[0_20px_40px_rgba(11,26,125,0.02)] transition-transform duration-500 hover:-translate-y-1">
+                <div class="absolute -right-4 -top-4 w-20 h-20 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors duration-500"></div>
+                <h3 class="font-body text-xs md:text-sm font-semibold text-on-surface-variant mb-3 md:mb-4">Sessions</h3>
+                <span id="metric-sessions" class="font-headline text-3xl md:text-4xl text-primary font-medium tracking-tight">0</span>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl p-4 md:p-6 relative overflow-hidden group shadow-[0_20px_40px_rgba(11,26,125,0.02)] transition-transform duration-500 hover:-translate-y-1">
+                <div class="absolute -right-4 -top-4 w-20 h-20 bg-secondary/5 rounded-full blur-2xl group-hover:bg-secondary/10 transition-colors duration-500"></div>
+                <h3 class="font-body text-xs md:text-sm font-semibold text-on-surface-variant mb-3 md:mb-4">Turns</h3>
+                <span id="metric-turns" class="font-headline text-3xl md:text-4xl text-primary font-medium tracking-tight">0</span>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl p-4 md:p-6 relative overflow-hidden group shadow-[0_20px_40px_rgba(11,26,125,0.02)] transition-transform duration-500 hover:-translate-y-1">
+                <div class="absolute -right-4 -top-4 w-20 h-20 bg-tertiary/5 rounded-full blur-2xl group-hover:bg-tertiary/10 transition-colors duration-500"></div>
+                <h3 class="font-body text-xs md:text-sm font-semibold text-on-surface-variant mb-3 md:mb-4">Models Used</h3>
+                <div id="metric-models" class="font-body text-sm text-on-surface space-y-1">—</div>
+            </div>
+        </div>
+
+        <!-- Topic Confidence -->
+        <div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 mb-8 shadow-[0_20px_40px_rgba(11,26,125,0.02)]">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="material-symbols-outlined text-primary">verified</span>
+                <h3 class="font-headline text-xl text-on-surface">Topic Confidence</h3>
+            </div>
+            <div id="topics-bars" class="space-y-5">
+                <p class="font-body text-sm text-on-surface-variant">No topics tracked yet.</p>
+            </div>
+        </div>
+
+        <!-- Mastered / Focus split -->
+        <div class="grid grid-cols-2 gap-4 md:gap-6">
+            <div class="bg-surface-container-lowest rounded-xl p-5 md:p-6 shadow-[0_20px_40px_rgba(11,26,125,0.02)]">
+                <h3 class="font-headline text-lg text-on-surface mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[1.2rem]">verified</span>
+                    Mastered
+                </h3>
+                <ul id="strong-list" class="space-y-2 font-body text-sm text-on-surface">
+                    <li class="text-on-surface-variant">None yet</li>
+                </ul>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-5 md:p-6 relative overflow-hidden">
+                <div class="absolute inset-0 bg-primary-fixed-dim/10 backdrop-blur-sm z-0 pointer-events-none"></div>
+                <div class="relative z-10">
+                    <h3 class="font-headline text-lg text-on-surface mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-secondary text-[1.2rem]">explore</span>
+                        Focus Areas
+                    </h3>
+                    <ul id="weak-list" class="space-y-2 font-body text-sm text-on-surface">
+                        <li class="text-on-surface-variant">None yet</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+                
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ARCHIVES (right overlay panel)
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="panel-archives" class="overlay-panel fixed top-0 right-0 w-full md:w-[720px] h-full bg-surface z-50 overflow-y-auto shadow-[-20px_0_60px_rgba(11,26,125,0.08)]">
+    <div class="px-6 md:px-12 py-12 max-w-[720px] mx-auto">
+        <button id="close-archives" class="absolute top-8 right-6 md:right-8 w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors z-20">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <div class="mb-12">
+            <h1 class="font-headline text-[2.5rem] md:text-[3.5rem] leading-tight text-on-surface mb-2 tracking-tight">Archives</h1>
+            <p class="font-body text-on-surface-variant text-lg">A chronicle of past explorations.</p>
+        </div>
+
+        <div id="archives-list" class="space-y-6 relative">
+            <div class="absolute left-3 top-0 bottom-0 w-[1px] bg-outline-variant/30 z-0 hidden md:block"></div>
+            <p class="font-body text-on-surface-variant text-sm pl-10">No sessions yet. Start learning to build your archive.</p>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     SETTINGS (right overlay panel — settings ONLY, no study lab)
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="panel-settings" class="overlay-panel fixed top-0 right-0 w-full md:w-[480px] h-full bg-surface z-50 overflow-y-auto shadow-[-20px_0_60px_rgba(11,26,125,0.08)]">
+    <div class="px-6 md:px-12 py-12 max-w-[480px] mx-auto">
+        <button id="close-settings" class="absolute top-8 right-6 md:right-8 w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors z-20">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <h1 class="font-headline text-3xl text-on-surface mb-2 tracking-tight">Settings</h1>
+        <p class="font-body text-on-surface-variant text-sm mb-10">Configure engine parameters. Some changes apply on next session.</p>
+
+        <div class="space-y-8">
+            <!-- VAD -->
+            <div class="space-y-2">
+                <label for="setting-vad" class="font-label text-xs uppercase tracking-wider text-on-surface-variant">VAD Threshold (0.3 – 0.8)</label>
+                <input id="setting-vad" type="number" step="0.01" min="0.3" max="0.8"
+                       class="w-full bg-surface-container-highest border-none rounded-[1.5rem] py-4 px-6 text-on-surface font-body focus:ring-0 outline-none focus:shadow-[0_0_0_4px_rgba(73,85,179,0.2)]"/>
+            </div>
+            <!-- Max sentences -->
+            <div class="space-y-2">
+                <label for="setting-max-sentences" class="font-label text-xs uppercase tracking-wider text-on-surface-variant">Max Response Sentences</label>
+                <input id="setting-max-sentences" type="number" min="2" max="8" step="1"
+                       class="w-full bg-surface-container-highest border-none rounded-[1.5rem] py-4 px-6 text-on-surface font-body focus:ring-0 outline-none focus:shadow-[0_0_0_4px_rgba(73,85,179,0.2)]"/>
+            </div>
+            <!-- Whisper size -->
+            <div class="space-y-2">
+                <label for="setting-whisper-size" class="font-label text-xs uppercase tracking-wider text-on-surface-variant">Whisper Model Size</label>
+                <select id="setting-whisper-size"
+                        class="w-full bg-surface-container-highest border-none rounded-[1.5rem] py-4 px-6 text-on-surface font-body focus:ring-0 outline-none focus:shadow-[0_0_0_4px_rgba(73,85,179,0.2)]">
+                    <option value="tiny">tiny</option>
+                    <option value="base">base</option>
+                    <option value="small">small</option>
+                    <option value="medium">medium</option>
+                </select>
+            </div>
+            <!-- GPU layers -->
+            <div class="space-y-2">
+                <label for="setting-gpu-layers" class="font-label text-xs uppercase tracking-wider text-on-surface-variant">Phi-3 GPU Layers (-1 = all)</label>
+                <input id="setting-gpu-layers" type="number" min="-1" max="35" step="1"
+                       class="w-full bg-surface-container-highest border-none rounded-[1.5rem] py-4 px-6 text-on-surface font-body focus:ring-0 outline-none focus:shadow-[0_0_0_4px_rgba(73,85,179,0.2)]"/>
+            </div>
+
+            <button id="save-settings-btn" class="group relative px-8 py-4 bg-primary text-white rounded-full font-body text-sm overflow-hidden shadow-[0_12px_24px_rgba(11,26,125,0.12)] transition-transform hover:-translate-y-0.5">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <span class="relative z-10 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[1rem]">save</span>
+                    Save Settings
+                </span>
+            </button>
+            <p id="settings-status" class="text-sm text-on-surface-variant min-h-[1.5rem]"></p>
+        </div>
+    </div>
+</div>
+
+<!-- Overlay backdrop -->
+<div id="overlay-backdrop" class="fixed inset-0 bg-on-surface/10 backdrop-blur-sm z-40 hidden cursor-pointer"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
